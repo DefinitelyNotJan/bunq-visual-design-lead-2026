@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Jan Lönnqvist · Visual Design Lead · bunq</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #000;
+            --white: #fff;
+            --gray: #888;
+            --red: #FF6B6B;
+            --orange: #FF8E53;
+            --yellow: #FFCD38;
+            --green: #4ECDC4;
+            --blue: #45B7D1;
+            --purple: #7B68EE;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--black);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Rainbow gradient line */
+        .rainbow-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--red), var(--orange), var(--yellow), var(--green), var(--blue), var(--purple));
+            z-index: 1000;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 28px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 100%);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 22px;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-link {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: var(--white);
+            text-decoration: none;
+            padding: 14px 28px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 100px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .nav-link:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 120px 48px 80px;
+            position: relative;
+        }
+
+        .hero-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-bottom: 24px;
+        }
+
+        .hero-title {
+            font-size: clamp(48px, 10vw, 120px);
+            font-weight: 900;
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            margin-bottom: 32px;
+        }
+
+        .hero-title .highlight {
+            background: linear-gradient(90deg, var(--red), var(--orange), var(--yellow), var(--green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--gray);
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 48px;
+            left: 48px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .scroll-indicator::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Section styling */
+        section {
+            padding: 140px 48px;
+            position: relative;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: clamp(36px, 6vw, 72px);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 32px;
+            max-width: 800px;
+        }
+
+        .section-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--gray);
+            max-width: 600px;
+        }
+
+        /* Stats grid */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 48px;
+            margin-top: 80px;
+            padding-top: 80px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-number {
+            font-size: 64px;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, var(--orange), var(--yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--gray);
+            margin-top: 8px;
+        }
+
+        /* Experience cards */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .exp-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 40px;
+            transition: all 0.4s ease;
+        }
+
+        .exp-card:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(255,255,255,0.15);
+            transform: translateY(-4px);
+        }
+
+        .exp-card-company {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .exp-card-role {
+            font-size: 14px;
+            color: var(--green);
+            margin-bottom: 16px;
+        }
+
+        .exp-card-desc {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--gray);
+        }
+
+        /* Why bunq section with rainbow border */
+        .why-bunq {
+            background: linear-gradient(135deg, rgba(255,107,107,0.1), rgba(78,205,196,0.1));
+            border-radius: 24px;
+            margin: 0 48px;
+            padding: 100px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-bunq::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--red), var(--orange), var(--yellow), var(--green), var(--blue), var(--purple));
+        }
+
+        .why-bunq .section-title {
+            color: var(--white);
+        }
+
+        .bunq-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .bunq-point {
+            display: flex;
+            gap: 20px;
+        }
+
+        .bunq-point-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .bunq-point:nth-child(1) .bunq-point-icon { background: rgba(255,107,107,0.2); }
+        .bunq-point:nth-child(2) .bunq-point-icon { background: rgba(255,205,56,0.2); }
+        .bunq-point:nth-child(3) .bunq-point-icon { background: rgba(78,205,196,0.2); }
+
+        .bunq-point-text h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .bunq-point-text p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--gray);
+        }
+
+        /* CTA Section */
+        .cta {
+            text-align: center;
+            padding: 160px 48px;
+        }
+
+        .cta-title {
+            font-size: clamp(40px, 8vw, 80px);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+        }
+
+        .cta-subtitle {
+            font-size: 18px;
+            color: var(--gray);
+            margin-bottom: 48px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, var(--red), var(--orange), var(--yellow));
+            background-size: 200% 200%;
+            animation: gradientMove 3s ease infinite;
+            color: var(--black);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 100px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(255,142,83,0.3);
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 18px 40px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 100px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .footer-text {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .footer-links a {
+            font-size: 13px;
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav { padding: 20px 24px; }
+            .hero { padding: 100px 24px 60px; }
+            section { padding: 100px 24px; }
+            .why-bunq { margin: 0 24px; padding: 60px 32px; }
+            .cta { padding: 100px 24px; }
+            footer { padding: 32px 24px; }
+            .scroll-indicator { left: 24px; bottom: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="rainbow-line"></div>
+
+<nav>
+    <div class="logo">bunq</div>
+    <a href="mailto:jan.lonnqvist@windowslive.com" class="nav-link">Get in Touch</a>
+</nav>
+
+<section class="hero">
+    <div class="hero-label">Visual Design Lead Application</div>
+    <h1 class="hero-title">
+        Jan<br>
+        <span class="highlight">Lönnqvist</span>
+    </h1>
+    <p class="hero-subtitle">Senior designer with 12+ years crafting visual systems for brands that want to stand out.</p>
+    <div class="scroll-indicator">Scroll to explore</div>
+</section>
+
+<section>
+    <div class="section-label">About</div>
+    <h2 class="section-title">Design is about removing friction, not adding decoration.</h2>
+    <p class="section-text">I believe the best design is invisible — it just works. At bunq, that philosophy matters. When 11 million users open your app, every pixel needs to earn its place.</p>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-number">12+</div>
+            <div class="stat-label">Years in design</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Brands shaped</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Design systems built</div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="section-label">Experience</div>
+    <h2 class="section-title">From enterprise to luxury to lifestyle.</h2>
+
+    <div class="experience-grid">
+        <div class="exp-card">
+            <div class="exp-card-company">GLS Group</div>
+            <div class="exp-card-role">Senior Graphic Designer · 2024–Present</div>
+            <p class="exp-card-desc">Leading visual identity across European markets. Building scalable design systems for enterprise logistics.</p>
+        </div>
+        <div class="exp-card">
+            <div class="exp-card-company">Rituals Cosmetics</div>
+            <div class="exp-card-role">Graphic Designer · 2022–2024</div>
+            <p class="exp-card-desc">Crafted luxury brand moments across digital and print. Learned the art of restraint and premium aesthetics.</p>
+        </div>
+        <div class="exp-card">
+            <div class="exp-card-company">IKEA</div>
+            <div class="exp-card-role">Graphic Designer · 2019–2020</div>
+            <p class="exp-card-desc">Designed for scale. Created campaigns reaching millions while maintaining brand consistency.</p>
+        </div>
+    </div>
+</section>
+
+<section class="why-bunq">
+    <div class="section-label">Why bunq</div>
+    <h2 class="section-title">I'm already a user. Now I want to build it.</h2>
+
+    <div class="bunq-points">
+        <div class="bunq-point">
+            <div class="bunq-point-icon">🏦</div>
+            <div class="bunq-point-text">
+                <h4>I bank with bunq</h4>
+                <p>I've used the app daily for years. I understand the product intimately — the friction points and the magic moments.</p>
+            </div>
+        </div>
+        <div class="bunq-point">
+            <div class="bunq-point-icon">🎨</div>
+            <div class="bunq-point-text">
+                <h4>Color as identity</h4>
+                <p>bunq's rainbow isn't decoration — it's a statement. Design that's bold enough to stand out in a sea of boring banks.</p>
+            </div>
+        </div>
+        <div class="bunq-point">
+            <div class="bunq-point-icon">⚡</div>
+            <div class="bunq-point-text">
+                <h4>Speed matters</h4>
+                <p>bunq moves fast. So do I. I thrive in environments where ideas ship in days, not months.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <h2 class="cta-title">Let's build something bold.</h2>
+    <p class="cta-subtitle">I'm ready to bring 12 years of craft to bunq's next chapter.</p>
+    <div class="cta-buttons">
+        <a href="mailto:jan.lonnqvist@windowslive.com" class="btn-primary">Get in Touch</a>
+        <a href="https://definitelynotjan.github.io/Portfolio/" target="_blank" class="btn-secondary">View Portfolio</a>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-text">© 2025 Jan Lönnqvist</div>
+    <div class="footer-links">
+        <a href="https://linkedin.com/in/janlonnqvist" target="_blank">LinkedIn</a>
+        <a href="https://definitelynotjan.github.io/Portfolio/" target="_blank">Portfolio</a>
+        <a href="mailto:jan.lonnqvist@windowslive.com">Email</a>
+    </div>
+</footer>
+
+<script>
+// Subtle scroll animations
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, observerOptions);
+
+document.querySelectorAll('section, .exp-card, .stat, .bunq-point').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+});
+
+// Stagger animation for cards
+document.querySelectorAll('.exp-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 0.1}s`;
+});
+
+document.querySelectorAll('.stat').forEach((stat, i) => {
+    stat.style.transitionDelay = `${i * 0.1}s`;
+});
+
+document.querySelectorAll('.bunq-point').forEach((point, i) => {
+    point.style.transitionDelay = `${i * 0.15}s`;
+});
+</script>
+
+</body>
+</html>
